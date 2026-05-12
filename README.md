@@ -1,1 +1,305 @@
 index.html
+from pathlib import Path
+from zipfile import ZipFile
+from PIL import Image
+import shutil
+
+base = Path("/mnt/data/refinedrides_site")
+assets = base / "assets"
+assets.mkdir(parents=True, exist_ok=True)
+
+# Copy uploaded images
+src1 = Path("/mnt/data/71116D51-DC5F-4090-BFFD-08285114FA0A.jpeg")
+src2 = Path("/mnt/data/1D813907-D339-4FC6-AEBC-68609D9E2838.jpeg")
+
+img1 = assets / "gtr.jpeg"
+img2 = assets / "logo.jpeg"
+
+shutil.copy(src1, img1)
+shutil.copy(src2, img2)
+
+html = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>A&M Details | Nashville Auto Detailing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+* {{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}}
+
+body {{
+    font-family: 'Poppins', sans-serif;
+    background: #0d0d0d;
+    color: white;
+    line-height: 1.6;
+}}
+
+header {{
+    background: linear-gradient(rgba(0,0,0,.75), rgba(0,0,0,.75)), url('assets/gtr.jpeg') center/cover no-repeat;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+}}
+
+.hero-content {{
+    max-width: 800px;
+}}
+
+.logo {{
+    width: 140px;
+    border-radius: 50%;
+    margin-bottom: 20px;
+    border: 3px solid #1e90ff;
+}}
+
+h1 {{
+    font-size: 4rem;
+    margin-bottom: 10px;
+}}
+
+h1 span {{
+    color: #1e90ff;
+}}
+
+.hero-text {{
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    color: #ddd;
+}}
+
+.btn {{
+    display: inline-block;
+    background: #1e90ff;
+    color: white;
+    padding: 14px 28px;
+    border-radius: 40px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: .3s ease;
+    margin: 10px;
+}}
+
+.btn:hover {{
+    background: white;
+    color: #1e90ff;
+}}
+
+section {{
+    padding: 80px 10%;
+}}
+
+.section-title {{
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 50px;
+    color: #1e90ff;
+}}
+
+.services {{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}}
+
+.card {{
+    background: #161616;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 0 15px rgba(30,144,255,0.15);
+    transition: .3s ease;
+}}
+
+.card:hover {{
+    transform: translateY(-8px);
+}}
+
+.card h3 {{
+    margin-bottom: 15px;
+    color: #1e90ff;
+}}
+
+.gallery img {{
+    width: 100%;
+    border-radius: 20px;
+    margin-top: 20px;
+}}
+
+.booking {{
+    background: #161616;
+    border-radius: 25px;
+    padding: 40px;
+    max-width: 700px;
+    margin: auto;
+}}
+
+.booking form {{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}}
+
+.booking input,
+.booking textarea,
+.booking select {{
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    background: #222;
+    color: white;
+}}
+
+.booking button {{
+    border: none;
+    cursor: pointer;
+}}
+
+.contact {{
+    text-align: center;
+}}
+
+footer {{
+    text-align: center;
+    padding: 30px;
+    background: #050505;
+    color: #999;
+}}
+
+@media(max-width:768px) {{
+    h1 {{
+        font-size: 2.5rem;
+    }}
+}}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="hero-content">
+        <img src="assets/logo.jpeg" class="logo" alt="A&M Details Logo">
+        <h1>Refined<span>Rides</span></h1>
+        <p class="hero-text">
+            Premium auto detailing in Nashville by A&M Details. Full details, ceramic-safe washes,
+            interior deep cleans, and custom detailing packages designed to keep your ride flawless.
+        </p>
+
+        <a href="#booking" class="btn">Book Appointment</a>
+        <a href="tel:6155407761" class="btn">Call Us</a>
+    </div>
+</header>
+
+<section>
+    <h2 class="section-title">Our Services</h2>
+
+    <div class="services">
+        <div class="card">
+            <h3>Full Detail Packages</h3>
+            <p>
+                Complete interior and exterior restoration including wash, wax, vacuum,
+                stain treatment, wheel cleaning, and paint enhancement.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Interior Deep Cleaning</h3>
+            <p>
+                Carpet extraction, leather conditioning, odor removal,
+                steam cleaning, and full interior rejuvenation.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Custom Cleanings</h3>
+            <p>
+                Need something smaller? We offer maintenance washes,
+                touch-ups, quick cleans, and custom packages.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="gallery">
+    <h2 class="section-title">Featured Detail</h2>
+    <img src="assets/gtr.jpeg" alt="Detailed Nissan GTR">
+</section>
+
+<section id="booking">
+    <h2 class="section-title">Book Your Detail</h2>
+
+    <div class="booking">
+        <form action="mailto:AMdetailzzzz@gmail.com" method="post" enctype="text/plain">
+            <input type="text" name="name" placeholder="Your Name" required>
+            <input type="tel" name="phone" placeholder="Phone Number" required>
+            <input type="email" name="email" placeholder="Email Address" required>
+
+            <select name="service">
+                <option>Full Detail</option>
+                <option>Interior Deep Clean</option>
+                <option>Custom Cleaning</option>
+                <option>Maintenance Wash</option>
+            </select>
+
+            <textarea name="details" rows="5" placeholder="Tell us about your vehicle and what you need..."></textarea>
+
+            <button class="btn" type="submit">Send Booking Request</button>
+        </form>
+    </div>
+</section>
+
+<section class="contact">
+    <h2 class="section-title">Contact A&M Details</h2>
+    <p><strong>Serving Nashville & surrounding areas</strong></p>
+    <p>📞 615-540-7761</p>
+    <p>📧 AMdetailzzzz@gmail.com</p>
+    <p>Feel free to reach out with any questions or bookings.</p>
+    <br>
+    <a class="btn" href="mailto:AMdetailzzzz@gmail.com">Email Us</a>
+</section>
+
+<footer>
+    <p>© 2026 RefinedRides.website | A&M Details | Nashville Auto Detailing</p>
+</footer>
+
+</body>
+</html>
+"""
+
+(base / "index.html").write_text(html)
+
+# Create a simple README
+readme = """
+REFINED RIDES WEBSITE
+
+Files included:
+- index.html
+- assets/gtr.jpeg
+- assets/logo.jpeg
+
+To launch:
+1. Upload the contents to your hosting provider connected to refinedrides.website
+2. Set index.html as the homepage
+3. Optional: connect a form service like Formspree for live booking submissions
+
+Business info included:
+- Nashville local detailing
+- Phone: 615-540-7761
+- Email: AMdetailzzzz@gmail.com
+"""
+
+(base / "README.txt").write_text(readme)
+
+# Zip everything
+zip_path = Path("/mnt/data/refinedrides_website_package.zip")
+with ZipFile(zip_path, 'w') as zipf:
+    for file in base.rglob("*"):
+        zipf.write(file, file.relative_to(base.parent))
+
+print(f"Website package created: {zip_path}")
